@@ -1,0 +1,62 @@
+<article class="pizza-item">
+  <button
+    type="button"
+    class="pizza-item__header"
+    [attr.aria-expanded]="isOpen()"
+    [attr.aria-controls]="'pizza-content-' + item().itemId"
+    (click)="toggle.emit()"
+  >
+    <span>{{ currentItem.name }}</span>
+  </button>
+
+  @if (isOpen()) {
+    <div
+      class="pizza-item__content"
+      [id]="'pizza-content-' + item().itemId"
+    >
+      @for (size of currentItem.sizes; track size.sizeId) {
+        <div class="pizza-size">
+
+          <label class="pizza-size__option">
+            <input
+              #sizeCheckbox
+              type="checkbox"
+              [checked]="size.enabled"
+              (change)="toggleSize(
+                size.sizeId,
+                sizeCheckbox.checked
+              )"
+            />
+
+            <span>{{ size.name }}</span>
+          </label>
+
+          <label class="pizza-size__price">
+            <span class="sr-only">
+              {{ size.name }} price
+            </span>
+
+            <input
+              type="text"
+              inputmode="decimal"
+              [value]="size.price.toFixed(2)"
+              [disabled]="!size.enabled"
+              (input)="onPriceInput(size.sizeId, $event)"
+            />
+          </label>
+
+        </div>
+      }
+
+      @if (hasChanges()) {
+        <button
+          type="button"
+          class="pizza-item__undo"
+          (click)="undo()"
+        >
+          Undo
+        </button>
+      }
+    </div>
+  }
+</article>

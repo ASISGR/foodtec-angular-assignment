@@ -1,0 +1,11 @@
+<h1>Pizza Menu</h1>
+
+@for (item of items; track item.itemId) {
+  <app-pizza-item
+    [item]="item"
+    [initialItem]="getInitialItem(item.itemId)"
+    [isOpen]="activeItemId === item.itemId"
+    (toggle)="toggleItem(item.itemId)"
+    (changed)="onItemChanged($event)"
+  />
+}
