@@ -6,6 +6,12 @@
     [attr.aria-controls]="'pizza-content-' + item().itemId"
     (click)="toggle.emit()"
   >
+    <span
+      class="pizza-item__chevron"
+      [class.is-open]="isOpen()"
+      aria-hidden="true"
+    ></span>
+
     <span>{{ currentItem.name }}</span>
   </button>
 
@@ -14,12 +20,12 @@
       class="pizza-item__content"
       [id]="'pizza-content-' + item().itemId"
     >
-      @for (size of currentItem.sizes; track size.sizeId) {
-        <div class="pizza-size">
-
+      <div class="pizza-size">
+        @for (size of currentItem.sizes; track size.sizeId) {
           <label class="pizza-size__option">
             <input
               #sizeCheckbox
+              class="pizza-size__checkbox"
               type="checkbox"
               [checked]="size.enabled"
               (change)="toggleSize(
@@ -29,33 +35,32 @@
             />
 
             <span>{{ size.name }}</span>
-          </label>
 
-          <label class="pizza-size__price">
-            <span class="sr-only">
-              {{ size.name }} price
+            <span class="pizza-size__price">
+              <span class="pizza-size__currency">
+                $
+              </span>
+
+              <input
+                type="text"
+                inputmode="decimal"
+                [value]="size.price.toFixed(2)"
+                [disabled]="!size.enabled"
+                [attr.aria-label]="size.name + ' price'"
+                (input)="onPriceInput(size.sizeId, $event)"
+              />
             </span>
-
-            <input
-              type="text"
-              inputmode="decimal"
-              [value]="size.price.toFixed(2)"
-              [disabled]="!size.enabled"
-              (input)="onPriceInput(size.sizeId, $event)"
-            />
           </label>
-
-        </div>
-      }
+        }
+      </div>
 
       @if (hasChanges()) {
         <button
           type="button"
           class="pizza-item__undo"
+          aria-label="Undo changes"
           (click)="undo()"
-        >
-          Undo
-        </button>
+        ></button>
       }
     </div>
   }

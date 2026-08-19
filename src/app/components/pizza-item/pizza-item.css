@@ -4,8 +4,14 @@
 
 .pizza-item {
   width: 100%;
-  border-bottom: 1px solid #e5e5e5;
+  margin-bottom: 10px;
+
+  overflow: hidden;
+
+  border-radius: 10px;
   background: #ffffff;
+
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
 }
 
 /* =========================
@@ -18,29 +24,47 @@
 
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 14px;
 
-  padding: 0 24px;
+  padding: 0 22px;
 
   border: 0;
-  background: transparent;
+  background: #ffffff;
 
-  color: #222222;
+  color: #292d3d;
+
   font: inherit;
-  font-size: 18px;
-  font-weight: 600;
+  font-size: 22px;
+  font-weight: 500;
 
   text-align: left;
   cursor: pointer;
 }
 
 .pizza-item__header:hover {
-  background: #f8f8f8;
+  background: #fafafa;
 }
 
 .pizza-item__header:focus-visible {
-  outline: 3px solid #2563eb;
+  outline: 3px solid #6b9bb5;
   outline-offset: -3px;
+}
+
+/* Chevron */
+
+.pizza-item__chevron {
+  width: 11px;
+  height: 11px;
+
+  border-right: 3px solid #29303d;
+  border-bottom: 3px solid #29303d;
+
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+}
+
+.pizza-item__chevron.is-open {
+  transform: rotate(225deg);
 }
 
 /* =========================
@@ -48,69 +72,143 @@
    ========================= */
 
 .pizza-item__content {
-  padding: 0 24px 20px;
+  position: relative;
+
+  padding: 24px 36px 34px;
+
+  background: #e3f1f9;
 }
 
 /* =========================
-   Size row
+   Size options
    ========================= */
 
 .pizza-size {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
 
-  min-height: 48px;
-  gap: 24px;
+  gap: 34px;
+
+  max-width: 430px;
 }
 
 .pizza-size__option {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 10px;
+
+  gap: 8px;
 
   cursor: pointer;
-}
-
-.pizza-size__option input {
-  width: 18px;
-  height: 18px;
-
-  margin: 0;
-
-  cursor: pointer;
-}
-
-.pizza-size__option span {
-  font-size: 16px;
-  color: #333333;
 }
 
 /* =========================
-   Price input
+   Checkbox
    ========================= */
 
-.pizza-size__price {
-  display: block;
-}
+.pizza-size__checkbox {
+  position: relative;
 
-.pizza-size__price input {
-  width: 100px;
-  height: 40px;
+  width: 29px;
+  height: 29px;
 
-  padding: 0 12px;
+  appearance: none;
+  -webkit-appearance: none;
 
-  border: 1px solid #cccccc;
-  border-radius: 4px;
+  margin: 0;
+
+  border-radius: 5px;
+  border: 2px solid #6793aa;
 
   background: #ffffff;
 
-  color: #222222;
+  cursor: pointer;
+}
+
+.pizza-size__checkbox:checked {
+  background: #6793aa;
+}
+
+.pizza-size__checkbox:checked::after {
+  content: "";
+
+  position: absolute;
+
+  left: 8px;
+  top: 4px;
+
+  width: 7px;
+  height: 13px;
+
+  border-right: 3px solid #ffffff;
+  border-bottom: 3px solid #ffffff;
+
+  transform: rotate(45deg);
+}
+
+.pizza-size__checkbox:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* =========================
+   Size label
+   ========================= */
+
+.pizza-size__option span {
+  color: #292d3d;
+
+  font-size: 20px;
+  font-weight: 400;
+}
+
+/* =========================
+   Price
+   ========================= */
+
+.pizza-size__price {
+  display: flex;
+  align-items: stretch;
+
+  width: 107px;
+  height: 48px;
+
+  margin-top: 2px;
+}
+
+.pizza-size__currency {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 34px;
+
+  border-radius: 5px 0 0 5px;
+
+  background: #719cb1;
+  color: #ffffff;
+
+  font-size: 18px;
+}
+
+.pizza-size__price input {
+  width: 73px;
+  height: 48px;
+
+  padding: 0 10px;
+
+  border: 1px solid #719cb1;
+  border-left: 0;
+  border-radius: 0 5px 5px 0;
+
+  background: #ffffff;
+
+  color: #292d3d;
 
   font: inherit;
-  font-size: 16px;
+  font-size: 18px;
 
-  text-align: right;
+  text-align: center;
 
   box-sizing: border-box;
 }
@@ -118,40 +216,44 @@
 .pizza-size__price input:focus-visible {
   outline: 2px solid #2563eb;
   outline-offset: 1px;
-
-  border-color: #2563eb;
 }
 
 .pizza-size__price input:disabled {
-  background: #f1f1f1;
+  background: #eeeeee;
   color: #999999;
   cursor: not-allowed;
 }
 
 /* =========================
-   Undo
+   Undo button
    ========================= */
 
 .pizza-item__undo {
-  margin-top: 16px;
+  position: absolute;
 
-  padding: 8px 16px;
+  right: 20px;
+  bottom: 15px;
 
-  border: 1px solid #cccccc;
-  border-radius: 4px;
+  width: 46px;
+  height: 46px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  border: 1px solid #6793aa;
+  border-radius: 50%;
 
   background: #ffffff;
-  color: #333333;
-
-  font: inherit;
-  font-size: 14px;
-  font-weight: 600;
+  color: #6793aa;
 
   cursor: pointer;
 }
 
 .pizza-item__undo:hover {
-  background: #f5f5f5;
+  background: #f4f9fc;
 }
 
 .pizza-item__undo:focus-visible {
@@ -159,8 +261,17 @@
   outline-offset: 2px;
 }
 
+/* Undo icon */
+
+.pizza-item__undo::before {
+  content: "↶";
+
+  font-size: 28px;
+  line-height: 1;
+}
+
 /* =========================
-   Screen-reader only
+   Screen reader only
    ========================= */
 
 .sr-only {
