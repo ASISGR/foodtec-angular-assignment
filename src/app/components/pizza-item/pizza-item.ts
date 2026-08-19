@@ -108,13 +108,6 @@ export class PizzaItem implements OnInit {
     this.updatePrice(sizeId, sanitizedValue);
   }
 
-  hasChanges(): boolean {
-    return (
-      JSON.stringify(this.initialItem()) !==
-      JSON.stringify(this.currentItem)
-    );
-  }
-
   undo(): void {
     this.currentItem = this.cloneItem(
       this.initialItem(),

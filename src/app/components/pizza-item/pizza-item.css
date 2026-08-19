@@ -229,18 +229,14 @@
    ========================= */
 
 .pizza-item__undo {
-  position: absolute;
-
-  right: 20px;
-  bottom: 15px;
-
-  width: 46px;
-  height: 46px;
-
   display: flex;
   align-items: center;
   justify-content: center;
 
+  width: 46px;
+  height: 46px;
+
+  margin: 16px 0 0 auto;
   padding: 0;
 
   border: 1px solid #6793aa;
@@ -250,6 +246,7 @@
   color: #6793aa;
 
   cursor: pointer;
+  box-sizing: border-box;
 }
 
 .pizza-item__undo:hover {
@@ -260,8 +257,6 @@
   outline: 3px solid #2563eb;
   outline-offset: 2px;
 }
-
-/* Undo icon */
 
 .pizza-item__undo::before {
   content: "↶";
